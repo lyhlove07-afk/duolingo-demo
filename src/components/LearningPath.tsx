@@ -10,7 +10,7 @@ interface LearningPathProps {
   onSelectCourse: (course: Course) => void;
   completedLessonIds: string[];
   onStartLesson: (lesson: Lesson) => void;
-  onOpenChest: () => void;
+  onOpenChest: (unitId: string) => void;
   openedChestIds: string[];
 }
 
@@ -191,7 +191,7 @@ export function LearningPath({
                             spread: 60,
                             origin: { y: 0.6 },
                           });
-                          onOpenChest();
+                          onOpenChest(unit.id);
                         }}
                         aria-label="보물상자 열기"
                         className="btn-3d w-16 h-16 rounded-full bg-amber-400 hover:bg-amber-500 text-white shadow-duo-yellow flex items-center justify-center mx-auto"

@@ -242,7 +242,7 @@ export function StepLanguageSelector({
   const activeConfig = stepConfigs[currentStep - 1];
 
   return (
-    <section id="language-matcher" className="py-14 px-4 bg-white border-y border-duo-gray-border">
+    <section id="language-matcher" className="py-14 px-4 bg-emerald-50/25 border-y-2 border-emerald-200">
       <div className="max-w-7xl mx-auto">
         {/* Clean Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
@@ -260,7 +260,7 @@ export function StepLanguageSelector({
 
           <button
             onClick={handleReset}
-            className="self-start md:self-end flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-gray-900 px-3 py-2 rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors"
+            className="self-start md:self-end flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-900 px-3 py-2 rounded-xl bg-white border-2 border-emerald-200 hover:border-emerald-300 hover:bg-emerald-50 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>초기화</span>
@@ -270,9 +270,9 @@ export function StepLanguageSelector({
         {/* 2-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT: 4-Step Wizard (7 Cols) */}
-          <div className="lg:col-span-7 bg-gray-50/70 border border-duo-gray-border rounded-3xl p-5 sm:p-6 space-y-5">
+          <div className="lg:col-span-7 bg-white border-2 border-emerald-400 rounded-3xl p-5 sm:p-6 space-y-5 shadow-sm">
             {/* Clean Segmented Step Bar */}
-            <div className="grid grid-cols-4 gap-1.5 p-1 bg-white rounded-2xl border border-gray-200">
+            <div className="grid grid-cols-4 gap-1.5 p-1 bg-emerald-50/80 rounded-2xl">
               {stepConfigs.map((step) => {
                 const isActive = currentStep === step.num;
                 return (
@@ -285,7 +285,7 @@ export function StepLanguageSelector({
                     className={`py-2 px-2 rounded-xl text-xs font-bold transition-colors truncate ${
                       isActive
                         ? 'bg-emerald-500 text-white shadow-xs'
-                        : 'text-gray-500 hover:text-gray-900'
+                        : 'text-emerald-800/70 hover:text-emerald-900'
                     }`}
                   >
                     {step.num}. {step.title}
@@ -317,8 +317,8 @@ export function StepLanguageSelector({
                       }}
                       className={`p-4 rounded-2xl border-2 text-left transition-all ${
                         isSelected
-                          ? 'border-emerald-500 bg-white shadow-sm'
-                          : 'border-gray-200 bg-white/80 hover:border-gray-300'
+                          ? 'border-emerald-500 bg-emerald-50/50 shadow-sm'
+                          : 'border-emerald-200/80 bg-white hover:border-emerald-400 hover:bg-emerald-50/20'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
@@ -387,10 +387,12 @@ export function StepLanguageSelector({
                 return (
                   <div
                     key={cand.course.id}
-                    className={`rounded-2xl p-4 border-2 transition-all ${
+                    className={`rounded-2xl p-4 border-2 bg-white transition-all ${
                       isTop1
-                        ? 'bg-white border-emerald-500 shadow-sm'
-                        : 'bg-white border-duo-gray-border'
+                        ? 'border-emerald-500 shadow-sm'
+                        : idx === 1
+                        ? 'border-sky-300 hover:border-sky-400'
+                        : 'border-amber-300 hover:border-amber-400'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-3">

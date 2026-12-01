@@ -118,8 +118,9 @@ export default function App() {
     showToast(`레슨 완료! +${xpEarned} XP 및 +10 보석을 획득했습니다! 💎`);
   };
 
-  const handleOpenChest = () => {
-    const chestId = `chest-${currentCourse.units[0]?.id || '1'}`;
+  const handleOpenChest = (unitId?: string) => {
+    const chestId = `chest-${unitId || currentCourse.units[0]?.id || '1'}`;
+    if (openedChestIds.includes(chestId)) return;
     setOpenedChestIds((prev) => [...prev, chestId]);
     setGems((prev) => prev + 50);
     showToast('보물상자를 열었습니다! 보석 +50 획득! 🎁💎');
@@ -225,7 +226,7 @@ export default function App() {
           }}
           completedLessonIds={completedLessonIds}
           onStartLesson={(lesson) => setActiveLesson(lesson)}
-          onOpenChest={handleOpenChest}
+          onOpenChest={(unitId) => handleOpenChest(unitId)}
           openedChestIds={openedChestIds}
         />
 

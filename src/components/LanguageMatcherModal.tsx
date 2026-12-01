@@ -190,7 +190,7 @@ export function LanguageMatcherModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl border-2 border-duo-gray-border max-w-xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-150">
+      <div className="bg-white rounded-3xl border-2 border-emerald-400 max-w-xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-150">
         {/* Modal Top Header */}
         <div className="p-5 border-b border-duo-gray-border flex items-center justify-between bg-gradient-to-r from-emerald-50 via-teal-50 to-sky-50">
           <div className="flex items-center gap-3">
